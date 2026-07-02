@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Login — College Attendance System</title>
+  <meta name="description" content="Staff login for the College Attendance Management System." />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body class="login-page">
+
+<div class="login-split">
+
+  <!-- ── LEFT PANEL: Branding ─────────────────────────────── -->
+  <div class="login-left">
+    <div class="login-left-grid"></div>
+
+    <!-- Brand -->
+    <div class="login-left-top">
+      <div class="login-brand">
+        <div class="login-brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="login-brand-name" id="brandCollegeName">College Attendance System</div>
+          <div class="login-brand-sub">Staff Management Portal</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="login-hero">
+      <div class="login-hero-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="10" height="10"><circle cx="12" cy="12" r="10"/></svg>
+        Staff Only Portal
+      </div>
+      <h1>Manage<br /><span>Attendance</span><br />Effortlessly</h1>
+      <p>A powerful, intuitive system for tracking student attendance across all departments, subjects, and semesters.</p>
+
+      <!-- Features -->
+      <div class="login-features">
+        <div class="login-feature">
+          <div class="login-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-weight:700;color:#fff;font-size:0.85rem;">Daily Attendance Marking</div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:1px;">3-step wizard with bulk actions</div>
+          </div>
+        </div>
+        <div class="login-feature">
+          <div class="login-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-weight:700;color:#fff;font-size:0.85rem;">Analytics & Reports</div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:1px;">Charts, export to Excel & CSV</div>
+          </div>
+        </div>
+        <div class="login-feature">
+          <div class="login-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-weight:700;color:#fff;font-size:0.85rem;">Student Management</div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:1px;">Add, edit, filter students easily</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-left-bottom">
+      © 2026 College Attendance System. All rights reserved.
+    </div>
+  </div>
+
+  <!-- ── RIGHT PANEL: Login Form ──────────────────────────── -->
+  <div class="login-right">
+    <div class="login-right-top">
+      <div class="login-welcome">👋 Welcome back</div>
+      <h2>Sign in to<br />your account</h2>
+      <p class="login-right-sub">Enter your staff credentials to access the attendance portal.</p>
+    </div>
+
+    <form class="login-form" id="loginForm" autocomplete="on">
+
+      <!-- Username -->
+      <div class="login-input-group">
+        <label class="login-label" for="username">Username</label>
+        <div class="login-input-wrapper">
+          <svg class="login-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <input type="text" id="username" class="login-input" placeholder="Enter your username"
+            autocomplete="username" required />
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="login-input-group">
+        <label class="login-label" for="password">Password</label>
+        <div class="login-input-wrapper">
+          <svg class="login-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+          <input type="password" id="password" class="login-input" placeholder="Enter your password"
+            autocomplete="current-password" required />
+          <button type="button" class="toggle-password" id="togglePwd" aria-label="Toggle password">
+            <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg id="eyeClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+              <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Login Button -->
+      <button type="submit" class="login-btn" id="loginBtn">
+        <svg class="login-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/>
+          <polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
+        </svg>
+        <div class="login-spinner"></div>
+        <span id="loginBtnText">Sign In</span>
+      </button>
+
+      <div class="login-divider">First time? Use default credentials below</div>
+
+      <!-- Credentials hint -->
+      <div class="login-creds-hint">
+        <div class="login-creds-hint-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Default Credentials
+        </div>
+        <div class="login-creds-row">
+          Username: <strong>admin</strong>
+          &nbsp;·&nbsp;
+          Password: <strong>staff123</strong>
+        </div>
+      </div>
+
+    </form>
+
+    <div class="login-right-footer">
+      Change credentials anytime from <strong>Settings → Staff Credentials</strong>.<br />
+      All data stored locally in your browser.
+    </div>
+  </div>
+
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  // Brand name from settings
+  window.addEventListener('DOMContentLoaded', () => {
+    const s = Storage.getSettings();
+    if (s.collegeName) document.getElementById('brandCollegeName').textContent = s.collegeName;
+  });
+
+  // Password toggle
+  const togglePwd = document.getElementById('togglePwd');
+  const pwdInput  = document.getElementById('password');
+  const eyeOpen   = document.getElementById('eyeOpen');
+  const eyeClosed = document.getElementById('eyeClosed');
+  togglePwd.addEventListener('click', () => {
+    const isHidden = pwdInput.type === 'password';
+    pwdInput.type  = isHidden ? 'text' : 'password';
+    eyeOpen.style.display   = isHidden ? 'none' : 'block';
+    eyeClosed.style.display = isHidden ? 'block' : 'none';
+  });
+
+  // Login submit
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn  = document.getElementById('loginBtn');
+    const text = document.getElementById('loginBtnText');
+    btn.classList.add('loading');
+    btn.disabled = true;
+    text.textContent = 'Signing in…';
+
+    await new Promise(r => setTimeout(r, 800));
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (Auth.login(username, password)) {
+      text.textContent = 'Success! Redirecting…';
+      await new Promise(r => setTimeout(r, 400));
+      window.location.href = 'dashboard.html';
+    } else {
+      btn.classList.remove('loading');
+      btn.disabled = false;
+      text.textContent = 'Sign In';
+      // Shake animation
+      const form = document.getElementById('loginForm');
+      form.style.animation = 'shake 0.4s ease';
+      setTimeout(() => form.style.animation = '', 400);
+    }
+  });
+</script>
+<style>
+  @keyframes shake {
+    0%,100%{ transform: translateX(0); }
+    20%{ transform: translateX(-8px); }
+    40%{ transform: translateX(8px); }
+    60%{ transform: translateX(-5px); }
+    80%{ transform: translateX(5px); }
+  }
+</style>
+</body>
+</html>

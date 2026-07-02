@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Students — College Attendance System</title>
+  <meta name="description" content="Manage students in the College Attendance Management System." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<button id="sidebarToggle" aria-label="Open menu">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+    <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+  </svg>
+</button>
+
+<div class="app-layout">
+  <div id="sidebar"></div>
+
+  <main class="main-content page-fade-in">
+    <div class="page-header">
+      <div class="page-title-block">
+        <h1>Students</h1>
+        <p class="page-subtitle">Manage student records and view attendance percentages.</p>
+      </div>
+      <button class="btn btn-primary" id="addStudentBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Add Student
+      </button>
+    </div>
+
+    <div class="page-body">
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="searchInput" class="form-input" placeholder="Search by name, roll, or department…" />
+          </div>
+          <select id="deptFilter" class="form-select" style="width:200px;">
+            <option value="">All Departments</option>
+          </select>
+        </div>
+        <div class="toolbar-right">
+          <span class="text-muted" id="studentCount">0 students</span>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Roll No.</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Semester</th>
+              <th>Email</th>
+              <th>Attendance</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody">
+            <tr><td colspan="7" class="empty-state">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Add/Edit Student Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modalTitle">Add New Student</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <form id="studentForm" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="studentName">Full Name <span class="required">*</span></label>
+          <input type="text" id="studentName" class="form-input" placeholder="e.g. Arun Kumar" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="studentRoll">Roll Number <span class="required">*</span></label>
+          <input type="text" id="studentRoll" class="form-input" placeholder="e.g. CS2024001" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="studentDept">Department <span class="required">*</span></label>
+          <select id="studentDept" class="form-select" required>
+            <option value="">Select Department</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="studentSem">Semester <span class="required">*</span></label>
+          <select id="studentSem" class="form-select" required>
+            <option value="">Select Semester</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="studentEmail">Email</label>
+          <input type="email" id="studentEmail" class="form-input" placeholder="student@college.edu" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="studentPhone">Phone</label>
+          <input type="tel" id="studentPhone" class="form-input" placeholder="98xxxxxxxx" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Student</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/students.js"></script>
+</body>
+</html>
